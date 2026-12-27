@@ -29,12 +29,9 @@ lint-strict:
 	$(BIN)/flake8 .
 	$(BIN)/mypy . --strict
 
-test:
-	$(BIN)/python -m pytest -q
-
 # Build the mazegen .tar.gz in the project root
 package:
 	$(BIN)/python -m build --sdist --outdir .
 	rm -rf *.egg-info
 
-.PHONY: install run debug clean lint lint-strict test package
+.PHONY: install run debug clean lint lint-strict package

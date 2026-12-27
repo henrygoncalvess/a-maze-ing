@@ -32,7 +32,6 @@ Menu: `1` generates another maze, `2` shows or hides the shortest path,
 | `make install` | creates the `.venv` and installs the tools (run it before the next ones) |
 | `make lint` | runs flake8 and mypy |
 | `make lint-strict` | runs flake8 and mypy in strict mode |
-| `make test` | runs the tests |
 | `make package` | builds the `mazegen` `.tar.gz` in the project root |
 | `make debug` | runs the program in the `pdb` debugger |
 | `make clean` | deletes caches |
