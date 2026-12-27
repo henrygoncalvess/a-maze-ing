@@ -7,10 +7,9 @@ The main program catches this error and shows the message.
 from dataclasses import dataclass
 
 MANDATORY_KEYS = ("WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE", "PERFECT")
-MAX_SIZE = 500  # our own limit: avoids freezing with WIDTH=999999999
+MAX_SIZE = 500
 
 
-# @dataclass creates __init__ by itself, from the fields below.
 @dataclass
 class Config:
     """Config values already converted to the right type."""
@@ -21,7 +20,7 @@ class Config:
     exit: tuple[int, int]
     output_file: str
     perfect: bool
-    seed: int | None  # None = a different maze on each run
+    seed: int | None
 
 
 def read_config(filename: str) -> Config:
@@ -67,7 +66,7 @@ def read_pairs(filename: str) -> dict[str, str]:
             if "=" not in line:
                 raise ValueError(f"line {number}: expected KEY=VALUE, "
                                  f"got '{line}'")
-            key, value = line.split("=", 1)  # split only at the first "="
+            key, value = line.split("=", 1)
             values[key.strip()] = value.strip()
     return values
 

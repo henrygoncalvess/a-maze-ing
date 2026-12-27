@@ -12,7 +12,7 @@ Para a dupla estudar antes da avaliação. Os dois precisam saber explicar tudo.
 - **Labirinto perfeito:** labirinto sem loops. Só há um caminho entre duas células.
 - **Seed:** número que define o sorteio. A mesma seed dá o mesmo labirinto.
 
-Os comentários do código estão em inglês: *cell* = célula, *wall* = parede,
+Os nomes e as docstrings do código estão em inglês: *cell* = célula, *wall* = parede,
 *neighbor* = vizinha, *dead end* = beco sem saída, *perfect maze* = labirinto
 perfeito, *stack* = pilha, *queue* = fila, *step* = passo.
 
@@ -155,6 +155,10 @@ a saída aparece, o caminho dela é o mais curto.
 **Como o desenho funciona.** Paredes também ocupam blocos. Com 3 células de
 largura são 2 x 3 + 1 = 7 blocos. A célula x = 2 fica na coluna 2 x 2 + 1 = 5.
 
+**Cores de `renderer.py`** (códigos ANSI de cor de fundo): 40 preto (chão), 100
+cinza ("42"), 46 ciano (caminho), 45 magenta (entrada), 41 vermelho (saída).
+Paredes: 47 branco, 43 amarelo, 44 azul, 42 verde. O `\033[0m` desliga a cor.
+
 ## 6. Perguntas prováveis
 
 - **O que é um labirinto perfeito?** Existe um único caminho entre duas células
@@ -170,6 +174,12 @@ largura são 2 x 3 + 1 = 7 blocos. A célula x = 2 fica na coluna 2 x 2 + 1 = 5.
 - **Por que há pelo menos 2 loops?** Cada parede aberta no `_braid` cria 1 loop.
   Às vezes, abrir a parede entre 2 becos vizinhos resolve os dois e cria só 1
   loop. Aí o `while loops < 2` abre mais uma parede.
+- **Por que `(width - 1) * (height - 1) < 2` dá erro com `PERFECT=False`?** O PDF
+  pede 2 loops. Em 2x2 a conta dá 1 x 1 = 1: só cabe 1 loop. Em 2x3 dá
+  1 x 2 = 2: já cabem 2.
+- **Por que há um `for` ao criar o `grid` em `_build`?** Ele cria uma lista nova
+  para cada linha. Com `* self.height`, todas as linhas seriam a mesma lista, e
+  mudar uma mudaria todas.
 - **O centro é livre?** Sim. A coluna do meio do desenho do "42" é vazia, e ela
   fica no centro do labirinto. Com largura par há duas colunas centrais, e a
   livre é a `width // 2`: em 20 colunas, a x = 10.

@@ -8,21 +8,17 @@ Example: North and West closed -> 1 + 8 = 9.
 import random
 from collections import deque
 
-Cell = tuple[int, int]  # position (x, y): x = column, y = row
+Cell = tuple[int, int]
 
 WALL_N, WALL_E, WALL_S, WALL_W = 1, 2, 4, 8
-ALL_CLOSED = 15  # 1 + 2 + 4 + 8
+ALL_CLOSED = 15
 
-# How much x and y change when moving in each direction (y grows down).
 DELTA = {WALL_N: (0, -1), WALL_E: (1, 0), WALL_S: (0, 1), WALL_W: (-1, 0)}
-# The East wall of a cell is the West wall of its neighbor, and so on.
 OPPOSITE = {WALL_N: WALL_S, WALL_S: WALL_N, WALL_E: WALL_W, WALL_W: WALL_E}
 LETTER = {WALL_N: "N", WALL_E: "E", WALL_S: "S", WALL_W: "W"}
 
-# Dead end = 3 closed walls: 15 - 8, 15 - 4, 15 - 2, 15 - 1.
 DEAD_ENDS = (7, 11, 13, 14)
 
-# Each "#" is a fully closed cell. The middle column stays free.
 PATTERN_42 = (
     "#...###",
     "#.....#",
@@ -59,7 +55,6 @@ class MazeGenerator:
         """
         if width < 1 or height < 1:
             raise ValueError("maze width and height must be at least 1")
-        # 2x2 only has room for 1 loop; 2x3 already has room for 2.
         if not perfect and (width - 1) * (height - 1) < 2:
             raise ValueError("maze is too small to have two independent "
                              "routes: use at least 2x3 or a perfect maze")
@@ -98,11 +93,10 @@ class MazeGenerator:
             if cell not in self.corridors:
                 raise ValueError(f"cell {cell} is outside the maze or "
                                  "inside the '42' pattern")
-        # Each item in the queue: the cell and the path walked to reach it.
         queue: deque[tuple[Cell, str]] = deque([(start, "")])
         visited: set[Cell] = {start}
         while queue:
-            cell, path = queue.popleft()  # remove the oldest = the nearest
+            cell, path = queue.popleft()
             if cell == goal:
                 return path
             x, y = cell
@@ -111,7 +105,7 @@ class MazeGenerator:
                 if is_open and neighbor not in visited:
                     visited.add(neighbor)
                     queue.append((neighbor, path + LETTER[wall]))
-        return ""  # never happens: all the corridors are connected
+        return ""
 
     def _find_pattern_cells(self) -> set[Cell]:
         """Compute the cells of the "42", centered in the maze.
@@ -122,7 +116,6 @@ class MazeGenerator:
         """
         if min(self.width, self.height) < PATTERN_SIZE + 2:
             return set()
-        # The middle of the pattern (free column) is at the center of the maze.
         left = self.width // 2 - PATTERN_SIZE // 2
         top = self.height // 2 - PATTERN_SIZE // 2
         cells: set[Cell] = set()
@@ -156,8 +149,6 @@ class MazeGenerator:
 
     def _build(self) -> None:
         """Build a complete maze, starting with everything closed."""
-        # The for loop creates a new list for each row. With "* self.height",
-        # all the rows would be the same list.
         self.grid = [[ALL_CLOSED] * self.width for _ in range(self.height)]
         self._carve()
         if not self.perfect:
@@ -196,8 +187,6 @@ class MazeGenerator:
             if self.grid[y][x] in DEAD_ENDS:
                 self._open_random_wall((x, y))
                 loops += 1
-        # Opening the wall between 2 neighboring dead ends fixes both at once
-        # and creates only 1 loop. In that case, open one more random wall.
         while loops < 2:
             if self._open_random_wall(self.rng.choice(self.corridors)):
                 loops += 1

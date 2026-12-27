@@ -34,7 +34,6 @@ def distances(maze: MazeGenerator, start: tuple[int, int]
     """Return the distance from start to each reachable cell."""
     found = {start: 0}
     to_visit = [start]
-    # The for loop also goes through the cells added while it runs.
     for x, y in to_visit:
         for dx, dy, wall in STEPS.values():
             cell = (x + dx, y + dy)

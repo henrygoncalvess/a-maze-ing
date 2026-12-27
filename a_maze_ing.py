@@ -29,7 +29,7 @@ def run_menu(maze: MazeGenerator, config: Config) -> None:
     """Show the maze and respond to the choices until the user quits."""
     path = solve_and_save(maze, config)
     show_path = False
-    color = 0  # position in WALL_COLORS
+    color = 0
     while True:
         draw(maze, config.entry, config.exit, path if show_path else "",
              WALL_COLORS[color])
@@ -41,7 +41,7 @@ def run_menu(maze: MazeGenerator, config: Config) -> None:
         elif choice == "2":
             show_path = not show_path
         elif choice == "3":
-            color = (color + 1) % len(WALL_COLORS)  # after the last, back to 0
+            color = (color + 1) % len(WALL_COLORS)
         elif choice == "4":
             return
         else:
@@ -64,7 +64,7 @@ def main() -> None:
     except (ValueError, OSError) as error:
         print(f"Error: {error}", file=sys.stderr)
         sys.exit(1)
-    except (KeyboardInterrupt, EOFError):  # Ctrl+C and Ctrl+D
+    except (KeyboardInterrupt, EOFError):
         print("\nBye!")
 
 
