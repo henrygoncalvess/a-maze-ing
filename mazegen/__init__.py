@@ -1,4 +1,4 @@
-"""Pacote reutilizável: gera e resolve labirintos."""
+"""Reusable package: generate and solve mazes."""
 
 from .generator import WALL_E, WALL_N, WALL_S, WALL_W, MazeGenerator
 

@@ -1,16 +1,16 @@
-"""Grava o labirinto no formato de arquivo pedido pelo PDF."""
+"""Write the maze in the file format required by the subject."""
 
 
 def write_output(filename: str, grid: list[list[int]], entry: tuple[int, int],
                  exit_cell: tuple[int, int], path: str) -> None:
-    """Grava as células em hexadecimal, a entrada, a saída e o caminho.
+    """Write the cells in hexadecimal, the entry, the exit and the path.
 
     Raises:
-        OSError: se o arquivo não pode ser gravado.
+        OSError: if the file cannot be written.
     """
     with open(filename, "w", encoding="utf-8") as file:
         for row in grid:
-            # f"{cell:x}" escreve em hexadecimal: 9 -> "9", 10 -> "a"
+            # f"{cell:x}" writes in hexadecimal: 9 -> "9", 10 -> "a"
             file.write("".join(f"{cell:x}" for cell in row) + "\n")
         file.write("\n")
         file.write(f"{entry[0]},{entry[1]}\n")

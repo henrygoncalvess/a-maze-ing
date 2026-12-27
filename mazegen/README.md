@@ -1,40 +1,40 @@
 # mazegen
 
-Gerador de labirintos em Python puro (3.10+), sem dependências.
+Maze generator in pure Python (3.10+), with no dependencies.
 
-## Instalar
+## Install
 
 ```sh
 pip install mazegen-1.0.0.tar.gz
 ```
 
-## Usar
+## Usage
 
 ```python
 from mazegen import MazeGenerator
 
 maze = MazeGenerator(width=20, height=15, seed=42, perfect=True)
 
-print(maze.grid[0][0])                # paredes da célula x=0, y=0
-print(maze.solve((0, 0), (19, 14)))   # caminho mais curto, "EESEN..."
+print(maze.grid[0][0])                # walls of the cell x=0, y=0
+print(maze.solve((0, 0), (19, 14)))   # shortest path, "EESEN..."
 
-maze.generate()                       # troca por um novo labirinto
+maze.generate()                       # replaces it with a new maze
 ```
 
-## Parâmetros
+## Parameters
 
-| Parâmetro | Significado | Padrão |
+| Parameter | Meaning | Default |
 |---|---|---|
-| `width`, `height` | tamanho em células | obrigatórios |
-| `seed` | mesma seed = mesmo labirinto | `None` (sempre diferente) |
-| `perfect` | `True`: um único caminho. `False`: com loops e sem becos | `False` |
+| `width`, `height` | size in cells | required |
+| `seed` | same seed = same maze | `None` (always different) |
+| `perfect` | `True`: a single path. `False`: with loops and no dead ends | `False` |
 
-## Estrutura gerada
+## Generated structure
 
-- `maze.grid[y][x]`: soma das paredes fechadas da célula.
-  Norte = 1, Leste = 2, Sul = 4, Oeste = 8. Exemplo: 9 = 1 + 8 = Norte e Oeste.
-- `maze.pattern`: células do "42". Fica vazio se o labirinto for menor que 9x9.
-- `maze.corridors`: todas as outras células.
-- `maze.solve(start, goal)`: caminho mais curto em letras `N`, `E`, `S`, `W`.
+- `maze.grid[y][x]`: sum of the closed walls of the cell.
+  North = 1, East = 2, South = 4, West = 8. Example: 9 = 1 + 8 = North and West.
+- `maze.pattern`: cells of the "42". Empty if the maze is smaller than 9x9.
+- `maze.corridors`: all the other cells.
+- `maze.solve(start, goal)`: shortest path as letters `N`, `E`, `S`, `W`.
 
-Parâmetros impossíveis geram `ValueError`.
+Impossible parameters raise `ValueError`.

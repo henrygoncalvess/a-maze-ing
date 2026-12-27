@@ -1,6 +1,6 @@
-"""Programa principal: python3 a_maze_ing.py config.txt
+"""Main program: python3 a_maze_ing.py config.txt
 
-Ordem: lê o config -> gera o labirinto -> grava o arquivo -> abre o menu.
+Order: read the config -> generate the maze -> write the file -> open the menu.
 """
 
 import sys
@@ -18,7 +18,7 @@ MENU = """=== A-Maze-ing ===
 
 
 def solve_and_save(maze: MazeGenerator, config: Config) -> str:
-    """Acha o caminho mais curto, grava o arquivo e devolve o caminho."""
+    """Find the shortest path, write the file and return the path."""
     path = maze.solve(config.entry, config.exit)
     write_output(config.output_file, maze.grid, config.entry, config.exit,
                  path)
@@ -26,10 +26,10 @@ def solve_and_save(maze: MazeGenerator, config: Config) -> str:
 
 
 def run_menu(maze: MazeGenerator, config: Config) -> None:
-    """Mostra o labirinto e responde às escolhas até o usuário sair."""
+    """Show the maze and respond to the choices until the user quits."""
     path = solve_and_save(maze, config)
     show_path = False
-    color = 0  # posição em WALL_COLORS
+    color = 0  # position in WALL_COLORS
     while True:
         draw(maze, config.entry, config.exit, path if show_path else "",
              WALL_COLORS[color])
@@ -41,7 +41,7 @@ def run_menu(maze: MazeGenerator, config: Config) -> None:
         elif choice == "2":
             show_path = not show_path
         elif choice == "3":
-            color = (color + 1) % len(WALL_COLORS)  # depois da última, volta
+            color = (color + 1) % len(WALL_COLORS)  # after the last, back to 0
         elif choice == "4":
             return
         else:
@@ -49,7 +49,7 @@ def run_menu(maze: MazeGenerator, config: Config) -> None:
 
 
 def main() -> None:
-    """Junta todas as partes e transforma erros em mensagens claras."""
+    """Put all the parts together and turn errors into clear messages."""
     if len(sys.argv) != 2:
         print("Usage: python3 a_maze_ing.py config.txt", file=sys.stderr)
         sys.exit(1)
@@ -64,7 +64,7 @@ def main() -> None:
     except (ValueError, OSError) as error:
         print(f"Error: {error}", file=sys.stderr)
         sys.exit(1)
-    except (KeyboardInterrupt, EOFError):  # Ctrl+C e Ctrl+D
+    except (KeyboardInterrupt, EOFError):  # Ctrl+C and Ctrl+D
         print("\nBye!")
 
 

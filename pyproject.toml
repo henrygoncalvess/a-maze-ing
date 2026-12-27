@@ -1,4 +1,4 @@
-# Receita do pacote mazegen. Usada por "make package" (python -m build).
+# Recipe for the mazegen package. Used by "make package" (python -m build).
 [build-system]
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"

@@ -12,6 +12,10 @@ Para a dupla estudar antes da avaliação. Os dois precisam saber explicar tudo.
 - **Labirinto perfeito:** labirinto sem loops. Só há um caminho entre duas células.
 - **Seed:** número que define o sorteio. A mesma seed dá o mesmo labirinto.
 
+Os comentários do código estão em inglês: *cell* = célula, *wall* = parede,
+*neighbor* = vizinha, *dead end* = beco sem saída, *perfect maze* = labirinto
+perfeito, *stack* = pilha, *queue* = fila, *step* = passo.
+
 ## 1. Ordem de leitura
 
 | # | Arquivo | Responsabilidade |
@@ -226,7 +230,7 @@ muda, porque só existe um caminho.
 
 ## 8. Antes da avaliação
 
-- [ ] Trocar todos os `PREENCHER` do `README.md`.
+- [ ] Trocar todos os `TODO` do `README.md`, em inglês.
 - [ ] Rodar `make install`, `make lint` e `make test`.
 - [ ] Baixar o `maze_analyzer.py` na página do projeto e rodar no `maze.txt`, com
       `PERFECT=True` e com `PERFECT=False`.

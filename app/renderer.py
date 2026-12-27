@@ -1,40 +1,40 @@
-"""Desenha o labirinto no terminal com blocos coloridos.
+"""Draw the maze in the terminal with colored blocks.
 
-As paredes também ocupam blocos. Por isso, um labirinto de 3 células de
-largura usa 7 blocos: parede, célula, parede, célula, parede, célula, parede.
-A célula (x, y) fica no bloco da coluna 2 * x + 1 e da linha 2 * y + 1.
+The walls also take up blocks. So, a maze that is 3 cells wide uses
+7 blocks: wall, cell, wall, cell, wall, cell, wall.
+The cell (x, y) is in the block at column 2 * x + 1 and row 2 * y + 1.
 """
 
 from mazegen import WALL_E, WALL_S, MazeGenerator
 
-# Códigos ANSI de cor de fundo. O terminal pinta o que vier depois deles.
-FLOOR = 40  # preto
-PATTERN = 100  # cinza
-PATH = 46  # ciano
+# ANSI background color codes. The terminal paints what comes after them.
+FLOOR = 40  # black
+PATTERN = 100  # gray
+PATH = 46  # cyan
 ENTRY = 45  # magenta
-EXIT = 41  # vermelho
-WALL_COLORS = (47, 43, 44, 42)  # branco, amarelo, azul, verde
+EXIT = 41  # red
+WALL_COLORS = (47, 43, 44, 42)  # white, yellow, blue, green
 
 STEPS = {"N": (0, -1), "E": (1, 0), "S": (0, 1), "W": (-1, 0)}
 
 
 def draw(maze: MazeGenerator, entry: tuple[int, int],
          exit_cell: tuple[int, int], path: str, wall_color: int) -> None:
-    """Monta a tabela de cores do labirinto e imprime.
+    """Build the color table of the maze and print it.
 
     Args:
-        maze: o labirinto.
-        entry: célula de entrada (x, y).
-        exit_cell: célula de saída (x, y).
-        path: letras do caminho, ou "" para não mostrar.
-        wall_color: código ANSI da cor das paredes.
+        maze: the maze.
+        entry: entry cell (x, y).
+        exit_cell: exit cell (x, y).
+        path: letters of the path, or "" to hide it.
+        wall_color: ANSI code of the wall color.
     """
-    # 1. Tudo começa como parede.
+    # 1. Everything starts as a wall.
     canvas = [[wall_color] * (2 * maze.width + 1)
               for _ in range(2 * maze.height + 1)]
 
-    # 2. Pinta cada célula. Se a parede Leste ou Sul está aberta, pinta também
-    #    o bloco dela. Norte e Oeste são o Sul e o Leste das vizinhas.
+    # 2. Paint each cell. If the East or South wall is open, paint the block
+    #    of that wall too. North and West are the neighbors' South and East.
     for x, y in maze.corridors:
         column, line = 2 * x + 1, 2 * y + 1
         canvas[line][column] = FLOOR
@@ -45,7 +45,7 @@ def draw(maze: MazeGenerator, entry: tuple[int, int],
     for x, y in maze.pattern:
         canvas[2 * y + 1][2 * x + 1] = PATTERN
 
-    # 3. Segue as letras do caminho. Ir de uma célula à outra são 2 blocos.
+    # 3. Follow the letters of the path. The next cell is 2 blocks away.
     column, line = 2 * entry[0] + 1, 2 * entry[1] + 1
     for letter in path:
         dx, dy = STEPS[letter]
@@ -53,10 +53,10 @@ def draw(maze: MazeGenerator, entry: tuple[int, int],
             column, line = column + dx, line + dy
             canvas[line][column] = PATH
 
-    # 4. Entrada e saída por último, para ficarem por cima do caminho.
+    # 4. Entry and exit come last, so they stay on top of the path.
     canvas[2 * entry[1] + 1][2 * entry[0] + 1] = ENTRY
     canvas[2 * exit_cell[1] + 1][2 * exit_cell[0] + 1] = EXIT
 
-    # Cada bloco são 2 espaços com cor de fundo. "\033[0m" desliga a cor.
+    # Each block is 2 spaces with a background color. "\033[0m" turns it off.
     for row in canvas:
         print("".join(f"\033[{color}m  " for color in row) + "\033[0m")

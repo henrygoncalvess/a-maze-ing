@@ -1,28 +1,28 @@
-"""Gera e resolve labirintos. Não lê config, não grava arquivo, não imprime.
+"""Generate and solve mazes. It does not read config, write files or print.
 
-Cada célula é um número de 0 a 15: a soma das paredes FECHADAS.
-    Norte = 1, Leste = 2, Sul = 4, Oeste = 8
-Exemplo: Norte e Oeste fechadas -> 1 + 8 = 9.
+Each cell is a number from 0 to 15: the sum of its CLOSED walls.
+    North = 1, East = 2, South = 4, West = 8
+Example: North and West closed -> 1 + 8 = 9.
 """
 
 import random
 from collections import deque
 
-Cell = tuple[int, int]  # posição (x, y): x = coluna, y = linha
+Cell = tuple[int, int]  # position (x, y): x = column, y = row
 
 WALL_N, WALL_E, WALL_S, WALL_W = 1, 2, 4, 8
 ALL_CLOSED = 15  # 1 + 2 + 4 + 8
 
-# Quanto x e y mudam ao andar em cada direção (y cresce para baixo).
+# How much x and y change when moving in each direction (y grows down).
 DELTA = {WALL_N: (0, -1), WALL_E: (1, 0), WALL_S: (0, 1), WALL_W: (-1, 0)}
-# A parede Leste de uma célula é a parede Oeste da vizinha, e assim por diante.
+# The East wall of a cell is the West wall of its neighbor, and so on.
 OPPOSITE = {WALL_N: WALL_S, WALL_S: WALL_N, WALL_E: WALL_W, WALL_W: WALL_E}
 LETTER = {WALL_N: "N", WALL_E: "E", WALL_S: "S", WALL_W: "W"}
 
-# Beco sem saída = 3 paredes fechadas: 15 - 8, 15 - 4, 15 - 2, 15 - 1.
+# Dead end = 3 closed walls: 15 - 8, 15 - 4, 15 - 2, 15 - 1.
 DEAD_ENDS = (7, 11, 13, 14)
 
-# Cada "#" é uma célula totalmente fechada. A coluna do meio fica livre.
+# Each "#" is a fully closed cell. The middle column stays free.
 PATTERN_42 = (
     "#...###",
     "#.....#",
@@ -36,30 +36,30 @@ PATTERN_SIZE = 7
 
 
 class MazeGenerator:
-    """Labirinto aleatório, pronto para usar assim que o objeto é criado.
+    """Random maze, ready to use as soon as the object is created.
 
     Attributes:
-        grid: paredes de cada célula, acessadas como grid[y][x].
-        pattern: células do "42" (vazio se o labirinto for pequeno demais).
-        corridors: todas as células que não são do "42".
+        grid: walls of each cell, accessed as grid[y][x].
+        pattern: cells of the "42" (empty if the maze is too small).
+        corridors: all the cells that are not part of the "42".
     """
 
     def __init__(self, width: int, height: int, seed: int | None = None,
                  perfect: bool = False) -> None:
-        """Guarda os parâmetros e gera o primeiro labirinto.
+        """Store the parameters and generate the first maze.
 
         Args:
-            width: número de colunas.
-            height: número de linhas.
-            seed: número do sorteio. A mesma seed gera o mesmo labirinto.
-            perfect: True = um único caminho. False = com loops, sem becos.
+            width: number of columns.
+            height: number of rows.
+            seed: number that sets the random choices. Same seed = same maze.
+            perfect: True = a single path. False = with loops, no dead ends.
 
         Raises:
-            ValueError: se o tamanho não permite o labirinto pedido.
+            ValueError: if the size does not allow the requested maze.
         """
         if width < 1 or height < 1:
             raise ValueError("maze width and height must be at least 1")
-        # 2x2 só tem espaço para 1 loop; 2x3 já tem para 2.
+        # 2x2 only has room for 1 loop; 2x3 already has room for 2.
         if not perfect and (width - 1) * (height - 1) < 2:
             raise ValueError("maze is too small to have two independent "
                              "routes: use at least 2x3 or a perfect maze")
@@ -76,33 +76,33 @@ class MazeGenerator:
         self.generate()
 
     def generate(self) -> None:
-        """Gera um novo labirinto e substitui o anterior."""
+        """Generate a new maze and replace the previous one."""
         self._build()
         while self._has_open_area():
             self._build()
 
     def solve(self, start: Cell, goal: Cell) -> str:
-        """Acha o caminho mais curto com BFS (busca em largura).
+        """Find the shortest path with BFS (breadth-first search).
 
         Args:
-            start: célula inicial (x, y).
-            goal: célula final (x, y).
+            start: starting cell (x, y).
+            goal: final cell (x, y).
 
         Returns:
-            Os passos em letras. Exemplo: "EES" = leste, leste, sul.
+            The steps as letters. Example: "EES" = East, East, South.
 
         Raises:
-            ValueError: se start ou goal não for uma célula de corredor.
+            ValueError: if start or goal is not a corridor cell.
         """
         for cell in (start, goal):
             if cell not in self.corridors:
                 raise ValueError(f"cell {cell} is outside the maze or "
                                  "inside the '42' pattern")
-        # Cada item da fila: a célula e o caminho andado até ela.
+        # Each item in the queue: the cell and the path walked to reach it.
         queue: deque[tuple[Cell, str]] = deque([(start, "")])
         visited: set[Cell] = {start}
         while queue:
-            cell, path = queue.popleft()  # sai o mais antigo = o mais perto
+            cell, path = queue.popleft()  # remove the oldest = the nearest
             if cell == goal:
                 return path
             x, y = cell
@@ -111,18 +111,18 @@ class MazeGenerator:
                 if is_open and neighbor not in visited:
                     visited.add(neighbor)
                     queue.append((neighbor, path + LETTER[wall]))
-        return ""  # não acontece: todos os corredores são ligados
+        return ""  # never happens: all the corridors are connected
 
     def _find_pattern_cells(self) -> set[Cell]:
-        """Calcula as células do "42", centralizado no labirinto.
+        """Compute the cells of the "42", centered in the maze.
 
         Returns:
-            As células do desenho, ou um set vazio se ele não couber com
-            uma célula de folga em cada lado.
+            The cells of the pattern, or an empty set if it does not fit
+            with a margin of one cell on each side.
         """
         if min(self.width, self.height) < PATTERN_SIZE + 2:
             return set()
-        # O meio do desenho (coluna livre) cai no centro do labirinto.
+        # The middle of the pattern (free column) is at the center of the maze.
         left = self.width // 2 - PATTERN_SIZE // 2
         top = self.height // 2 - PATTERN_SIZE // 2
         cells: set[Cell] = set()
@@ -133,10 +133,10 @@ class MazeGenerator:
         return cells
 
     def _neighbors(self, cell: Cell) -> list[tuple[int, Cell]]:
-        """Lista os vizinhos que existem e não são do "42".
+        """List the neighbors that exist and are not part of the "42".
 
         Returns:
-            Pares (parede entre as duas células, célula vizinha).
+            Pairs (wall between the two cells, neighbor cell).
         """
         x, y = cell
         result: list[tuple[int, Cell]] = []
@@ -148,26 +148,26 @@ class MazeGenerator:
         return result
 
     def _open_wall(self, cell: Cell, wall: int) -> None:
-        """Abre uma parede nos dois lados: na célula e na vizinha."""
+        """Open a wall on both sides: in the cell and in its neighbor."""
         x, y = cell
         dx, dy = DELTA[wall]
         self.grid[y][x] -= wall
         self.grid[y + dy][x + dx] -= OPPOSITE[wall]
 
     def _build(self) -> None:
-        """Monta um labirinto completo, a partir de tudo fechado."""
-        # O for cria uma lista nova por linha. Com "* self.height", todas as
-        # linhas seriam a mesma lista.
+        """Build a complete maze, starting with everything closed."""
+        # The for loop creates a new list for each row. With "* self.height",
+        # all the rows would be the same list.
         self.grid = [[ALL_CLOSED] * self.width for _ in range(self.height)]
         self._carve()
         if not self.perfect:
             self._braid()
 
     def _carve(self) -> None:
-        """Cria um labirinto perfeito (recursive backtracker, com pilha).
+        """Create a perfect maze (recursive backtracker, with a stack).
 
-        Anda para um vizinho sorteado ainda não visitado e abre a parede.
-        Sem vizinho novo, volta uma célula. Termina quando a pilha esvazia.
+        Move to a random neighbor not visited yet and open the wall. If there
+        is no new neighbor, go back one cell. Stop when the stack is empty.
         """
         start: Cell = (0, 0)
         stack: list[Cell] = [start]
@@ -186,27 +186,27 @@ class MazeGenerator:
                 stack.pop()
 
     def _braid(self) -> None:
-        """Abre uma parede em cada beco sem saída.
+        """Open one wall in each dead end.
 
-        No labirinto perfeito já existe um caminho entre duas células
-        quaisquer. Por isso, cada parede aberta aqui cria um loop.
+        In the perfect maze there is already a path between any two cells.
+        So each wall opened here creates a loop.
         """
         loops = 0
         for x, y in self.corridors:
             if self.grid[y][x] in DEAD_ENDS:
                 self._open_random_wall((x, y))
                 loops += 1
-        # Abrir a parede entre 2 becos vizinhos resolve os dois de uma vez e
-        # cria só 1 loop. Nesse caso, abre mais uma parede sorteada.
+        # Opening the wall between 2 neighboring dead ends fixes both at once
+        # and creates only 1 loop. In that case, open one more random wall.
         while loops < 2:
             if self._open_random_wall(self.rng.choice(self.corridors)):
                 loops += 1
 
     def _open_random_wall(self, cell: Cell) -> bool:
-        """Abre uma parede fechada sorteada da célula.
+        """Open a random closed wall of the cell.
 
         Returns:
-            False se a célula não tinha nenhuma parede que possa abrir.
+            False if the cell had no wall that could be opened.
         """
         x, y = cell
         closed = [wall for wall, _ in self._neighbors(cell)
@@ -217,10 +217,10 @@ class MazeGenerator:
         return True
 
     def _has_open_area(self) -> bool:
-        """Procura uma área 3x3 aberta, que o PDF proíbe.
+        """Look for an open 3x3 area, which the subject forbids.
 
-        Um bloco 3x3 tem 12 paredes internas: 6 "Leste" e 6 "Sul".
-        Se a soma delas é 0, todas estão abertas.
+        A 3x3 block has 12 internal walls: 6 "East" and 6 "South".
+        If their sum is 0, all of them are open.
         """
         for y in range(self.height - 2):
             for x in range(self.width - 2):

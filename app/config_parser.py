@@ -1,19 +1,19 @@
-"""Lê e valida o arquivo de configuração (linhas KEY=VALUE).
+"""Read and validate the configuration file (KEY=VALUE lines).
 
-Todo valor inválido vira um ValueError com uma mensagem clara.
-O programa principal captura esse erro e mostra a mensagem.
+Every invalid value becomes a ValueError with a clear message.
+The main program catches this error and shows the message.
 """
 
 from dataclasses import dataclass
 
 MANDATORY_KEYS = ("WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE", "PERFECT")
-MAX_SIZE = 500  # limite nosso: evita travar com WIDTH=999999999
+MAX_SIZE = 500  # our own limit: avoids freezing with WIDTH=999999999
 
 
-# @dataclass cria o __init__ sozinho, a partir dos campos abaixo.
+# @dataclass creates __init__ by itself, from the fields below.
 @dataclass
 class Config:
-    """Valores do config já convertidos para o tipo certo."""
+    """Config values already converted to the right type."""
 
     width: int
     height: int
@@ -21,15 +21,15 @@ class Config:
     exit: tuple[int, int]
     output_file: str
     perfect: bool
-    seed: int | None  # None = labirinto diferente a cada execução
+    seed: int | None  # None = a different maze on each run
 
 
 def read_config(filename: str) -> Config:
-    """Lê o arquivo, valida os valores e devolve um Config.
+    """Read the file, validate the values and return a Config.
 
     Raises:
-        OSError: se o arquivo não pode ser lido.
-        ValueError: se o conteúdo é inválido.
+        OSError: if the file cannot be read.
+        ValueError: if the content is invalid.
     """
     values = read_pairs(filename)
     for key in MANDATORY_KEYS:
@@ -54,9 +54,9 @@ def read_config(filename: str) -> Config:
 
 
 def read_pairs(filename: str) -> dict[str, str]:
-    """Separa cada linha KEY=VALUE, sem converter os valores.
+    """Split each KEY=VALUE line, without converting the values.
 
-    Linhas vazias e linhas que começam com # são ignoradas.
+    Empty lines and lines that start with # are ignored.
     """
     values: dict[str, str] = {}
     with open(filename, encoding="utf-8") as file:
@@ -67,13 +67,13 @@ def read_pairs(filename: str) -> dict[str, str]:
             if "=" not in line:
                 raise ValueError(f"line {number}: expected KEY=VALUE, "
                                  f"got '{line}'")
-            key, value = line.split("=", 1)  # corta só no primeiro "="
+            key, value = line.split("=", 1)  # split only at the first "="
             values[key.strip()] = value.strip()
     return values
 
 
 def parse_int(key: str, text: str) -> int:
-    """Converte texto em número inteiro."""
+    """Convert text to an integer."""
     try:
         return int(text)
     except ValueError:
@@ -81,7 +81,7 @@ def parse_int(key: str, text: str) -> int:
 
 
 def parse_size(key: str, text: str) -> int:
-    """Converte WIDTH ou HEIGHT e confere o limite."""
+    """Convert WIDTH or HEIGHT and check the limit."""
     size = parse_int(key, text)
     if not 1 <= size <= MAX_SIZE:
         raise ValueError(f"{key} must be between 1 and {MAX_SIZE}, got {size}")
@@ -90,7 +90,7 @@ def parse_size(key: str, text: str) -> int:
 
 def parse_cell(key: str, text: str,
                width: int, height: int) -> tuple[int, int]:
-    """Converte "x,y" em (x, y) e confere se está dentro do labirinto."""
+    """Convert "x,y" to (x, y) and check that it is inside the maze."""
     parts = text.split(",")
     if len(parts) != 2:
         raise ValueError(f"{key} must be written as x,y, got '{text}'")
@@ -102,7 +102,7 @@ def parse_cell(key: str, text: str,
 
 
 def parse_bool(key: str, text: str) -> bool:
-    """Converte "True" ou "False" (maiúsculas não importam)."""
+    """Convert "True" or "False" (upper or lower case does not matter)."""
     if text.lower() not in ("true", "false"):
         raise ValueError(f"{key} must be True or False, got '{text}'")
     return text.lower() == "true"

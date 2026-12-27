@@ -1,93 +1,94 @@
-*This project has been created as part of the 42 curriculum by hegoncal, PREENCHER_LOGIN_DA_DUPLA.*
+*This project has been created as part of the 42 curriculum by hegoncal, TODO_TEAMMATE_LOGIN.*
 
 # A-Maze-ing
 
 ## Description
 
-Gerador de labirintos em Python. O programa lê um arquivo de configuração, gera
-um labirinto aleatório com um "42" no centro, grava o resultado em hexadecimal
-e mostra o labirinto no terminal com um menu.
+A maze generator in Python. The program reads a configuration file, generates a
+random maze with a "42" in the center, writes the result in hexadecimal and
+shows the maze in the terminal with a menu.
 
-Há dois modos:
+There are two modes:
 
-- `PERFECT=True`: existe um único caminho entre duas células quaisquer.
-- `PERFECT=False`: tabuleiro no estilo Pac-Man, com vários caminhos e nenhum
-  beco sem saída.
+- `PERFECT=True`: there is a single path between any two cells.
+- `PERFECT=False`: a Pac-Man style board, with several paths and no dead ends.
 
-Para entender o código por dentro, leia o [GUIA.md](GUIA.md).
+To understand how the code works inside, read [GUIA.md](GUIA.md) (the guide is
+in Portuguese).
 
 ## Instructions
 
-Requisito: Python 3.10 ou superior. O programa não tem dependências.
+Requirement: Python 3.10 or higher. The program has no dependencies.
 
 ```sh
-python3 a_maze_ing.py config.txt    # ou: make run
+python3 a_maze_ing.py config.txt    # or: make run
 ```
 
-Menu: `1` gera outro labirinto, `2` mostra ou esconde o caminho mais curto,
-`3` troca a cor das paredes, `4` sai.
+Menu: `1` generates another maze, `2` shows or hides the shortest path,
+`3` changes the wall color, `4` quits.
 
-| Comando | O que faz |
+| Command | What it does |
 |---|---|
-| `make install` | cria o `.venv` e instala as ferramentas (rode antes dos próximos) |
-| `make lint` | roda flake8 e mypy |
-| `make lint-strict` | roda flake8 e mypy em modo estrito |
-| `make test` | roda os testes |
-| `make package` | gera o `.tar.gz` do `mazegen` na raiz |
-| `make debug` | roda o programa no depurador `pdb` |
-| `make clean` | apaga caches |
+| `make install` | creates the `.venv` and installs the tools (run it before the next ones) |
+| `make lint` | runs flake8 and mypy |
+| `make lint-strict` | runs flake8 and mypy in strict mode |
+| `make test` | runs the tests |
+| `make package` | builds the `mazegen` `.tar.gz` in the project root |
+| `make debug` | runs the program in the `pdb` debugger |
+| `make clean` | deletes caches |
 
 ## Config file
 
-Uma `KEY=VALUE` por linha. Linhas vazias e linhas que começam com `#` são
-ignoradas. O arquivo padrão é o `config.txt`.
+One `KEY=VALUE` per line. Empty lines and lines that start with `#` are ignored.
+The default file is `config.txt`.
 
-| Chave | Obrigatória | Significado | Exemplo |
+| Key | Required | Meaning | Example |
 |---|---|---|---|
-| `WIDTH` | sim | número de colunas, de 1 a 500 | `WIDTH=20` |
-| `HEIGHT` | sim | número de linhas, de 1 a 500 | `HEIGHT=15` |
-| `ENTRY` | sim | entrada em `x,y` (`0,0` = canto superior esquerdo) | `ENTRY=0,0` |
-| `EXIT` | sim | saída em `x,y`, diferente da entrada | `EXIT=19,14` |
-| `OUTPUT_FILE` | sim | arquivo onde o labirinto é gravado | `OUTPUT_FILE=maze.txt` |
-| `PERFECT` | sim | `True` ou `False` | `PERFECT=True` |
-| `SEED` | não | número inteiro; a mesma seed gera o mesmo labirinto | `SEED=42` |
+| `WIDTH` | yes | number of columns, from 1 to 500 | `WIDTH=20` |
+| `HEIGHT` | yes | number of rows, from 1 to 500 | `HEIGHT=15` |
+| `ENTRY` | yes | entry as `x,y` (`0,0` = top left corner) | `ENTRY=0,0` |
+| `EXIT` | yes | exit as `x,y`, different from the entry | `EXIT=19,14` |
+| `OUTPUT_FILE` | yes | file where the maze is written | `OUTPUT_FILE=maze.txt` |
+| `PERFECT` | yes | `True` or `False` | `PERFECT=True` |
+| `SEED` | no | integer; the same seed generates the same maze | `SEED=42` |
 
-A entrada e a saída não podem ficar dentro do "42". Em labirintos menores que
-9x9 o "42" não cabe: o programa avisa e continua sem ele.
+The entry and the exit cannot be inside the "42". In mazes smaller than 9x9 the
+"42" does not fit: the program warns you and continues without it.
 
 ## Output file
 
-Um dígito hexadecimal por célula, uma linha por fileira. O dígito é a soma das
-paredes fechadas: Norte = 1, Leste = 2, Sul = 4, Oeste = 8. Depois de uma linha
-vazia vêm a entrada, a saída e o caminho mais curto.
+One hexadecimal digit per cell, one line per row. The digit is the sum of the
+closed walls: North = 1, East = 2, South = 4, West = 8. After an empty line come
+the entry, the exit and the shortest path.
 
 ## Maze generation algorithm
 
-**Recursive backtracker**, feito com uma pilha:
+**Recursive backtracker**, implemented with a stack:
 
-1. Todas as paredes começam fechadas.
-2. A partir de uma célula, sorteia um vizinho não visitado e abre a parede.
-3. Se não há vizinho novo, volta uma célula.
-4. Termina quando voltou até o início.
+1. All walls start closed.
+2. From a cell, pick an unvisited neighbor at random and open the wall.
+3. If there is no new neighbor, go back one cell.
+4. Stop after going all the way back to the start.
 
-O resultado é um labirinto perfeito. Com `PERFECT=False`, o programa depois abre
-uma parede em cada beco sem saída. Cada parede aberta cria um loop.
+The result is a perfect maze. With `PERFECT=False`, the program then opens one
+wall in each dead end. Each wall opened this way creates a loop.
 
-O caminho mais curto é achado com **BFS** (busca em largura).
+The shortest path is found with **BFS** (breadth-first search).
 
 ### Why this algorithm
 
-- É curto e fácil de explicar.
-- Entra em cada célula nova uma única vez e liga todas elas.
-- Cria corredores longos.
-- Usa uma pilha, e não recursão, porque o Python limita a recursão a cerca de
-  1000 chamadas. Um labirinto de 50x50 já tem 2500 células.
+- It is short and easy to explain.
+- It enters each new cell only once and connects all of them.
+- It creates long corridors.
+- It uses a stack, not recursion, because Python limits recursion to about 1000
+  calls. A 50x50 maze already has 2500 cells.
 
 ## Reusable module
 
-A pasta `mazegen/` contém a classe `MazeGenerator`. Ela só gera e resolve: não lê
-config, não grava arquivo e não imprime. Por isso pode ser usada em outro
-projeto. O pacote pronto está na raiz (`mazegen-1.0.0.tar.gz`).
+The `mazegen/` folder contains the `MazeGenerator` class. It only generates and
+solves: it does not read a config, write files or print. This is why it can be
+used in another project. The ready-made package is in the project root
+(`mazegen-1.0.0.tar.gz`).
 
 ```sh
 pip install mazegen-1.0.0.tar.gz
@@ -96,44 +97,44 @@ pip install mazegen-1.0.0.tar.gz
 ```python
 from mazegen import MazeGenerator
 
-# Tamanho e seed são parâmetros. O labirinto já nasce gerado.
+# Size and seed are parameters. The maze is generated on creation.
 maze = MazeGenerator(width=20, height=15, seed=42, perfect=True)
 
-maze.grid[0][0]                 # estrutura: paredes da célula x=0, y=0
-maze.solve((0, 0), (19, 14))    # solução: "EESEN..."
-maze.generate()                 # gera outro labirinto
+maze.grid[0][0]                 # structure: walls of the cell x=0, y=0
+maze.solve((0, 0), (19, 14))    # solution: "EESEN..."
+maze.generate()                 # generates another maze
 ```
 
-Para reconstruir o pacote a partir do código:
+To rebuild the package from the source code:
 
 ```sh
 make install
 make package
 ```
 
-Licença: [MIT](LICENSE.md). Ela permite usar, modificar e distribuir o código,
-desde que o aviso de copyright seja mantido.
+License: [MIT](LICENSE.md). It allows you to use, modify and distribute the
+code, as long as the copyright notice is kept.
 
 ## Bonus
 
-- Com `PERFECT=False`, o labirinto não tem nenhum beco sem saída.
+- With `PERFECT=False`, the maze has no dead ends.
 
 ## Team and project management
 
-- **Papéis:** PREENCHER (quem ficou com qual parte)
-- **Planejamento e como mudou:** PREENCHER
-- **O que funcionou bem:** PREENCHER
-- **O que pode melhorar:** PREENCHER
-- **Ferramentas:** Git, flake8, mypy, pytest, build, Claude Code. PREENCHER outras
+- **Roles:** TODO (who did which part)
+- **Planning and how it changed:** TODO
+- **What worked well:** TODO
+- **What could be improved:** TODO
+- **Tools:** Git, flake8, mypy, pytest, build, Claude Code. TODO others
 
 ## Resources
 
 - [Maze generation algorithm (Wikipedia)](https://en.wikipedia.org/wiki/Maze_generation_algorithm)
 - [Breadth-first search (Wikipedia)](https://en.wikipedia.org/wiki/Breadth-first_search)
-- [Módulo random](https://docs.python.org/3/library/random.html)
+- [random module](https://docs.python.org/3/library/random.html)
 - [Python Packaging User Guide](https://packaging.python.org/en/latest/tutorials/packaging-projects/)
-- [Códigos ANSI de cor](https://en.wikipedia.org/wiki/ANSI_escape_code#Colors)
+- [ANSI color codes](https://en.wikipedia.org/wiki/ANSI_escape_code#Colors)
 
-**Uso de IA:** o Claude (Claude Code) escreveu a primeira versão do código, dos
-testes e da documentação a partir do PDF, e um guia de estudo. PREENCHER: o que a
-dupla revisou, testou e mudou.
+**AI usage:** Claude (Claude Code) wrote the first version of the code, the
+tests and the documentation, based on the subject, and also a study guide.
+TODO: what the team reviewed, tested and changed.

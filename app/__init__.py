@@ -1,1 +1,1 @@
-"""Partes deste programa que não entram no pacote mazegen."""
+"""Parts of this program that are not in the mazegen package."""
