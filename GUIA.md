@@ -243,11 +243,13 @@ muda, porque só existe um caminho.
 
 - [ ] Trocar todos os `TODO` do `README.md`, em inglês.
 - [ ] Rodar `make install`, `make lint` e `make test`.
-- [ ] Baixar o `maze_analyzer.py` na página do projeto e rodar no `maze.txt`, com
-      `PERFECT=True` e com `PERFECT=False`.
+- [ ] Rodar o verificador oficial, `python3 maze_analyzer.py maze.txt`, com
+      `PERFECT=True` e com `PERFECT=False`. Ele já passou em 102 labirintos. Com
+      `--max-dead-ends 0`, ele confere também o bônus (zero becos).
 - [ ] Apagar o `mazegen-1.0.0.tar.gz` e refazer com `make package`. Se
       vocês mudarem algo em `mazegen/`, este passo é obrigatório.
 - [ ] Antes de enviar para o repositório da 42, tirar o que o PDF não pede:
-      `GUIA.md` (e o link dele no `README.md`), `tests/`, a regra `test` do
-      `Makefile` e o `pytest` do `requirements.txt`. Depois, refazer o pacote.
+      `GUIA.md` (e o link dele no `README.md`), `tests/`, `maze_analyzer.py`, o
+      `make test` (no `Makefile` e no `README.md`) e o `pytest` do
+      `requirements.txt`.
 - [ ] Cada um explica o `generator.py` inteiro para o outro.

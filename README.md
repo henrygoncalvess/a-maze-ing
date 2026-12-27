@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by hegoncal, TODO_TEAMMATE_LOGIN.*
+*This project has been created as part of the 42 curriculum by hegoncal, andmarqu.*
 
 # A-Maze-ing
 
