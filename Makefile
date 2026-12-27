@@ -1,4 +1,4 @@
-# As ferramentas (flake8, mypy, build) ficam no ambiente virtual .venv.
+# As ferramentas (flake8, mypy, pytest, build) ficam no ambiente virtual .venv.
 # O programa em si usa só a biblioteca padrão do Python.
 VENV = .venv
 BIN = $(VENV)/bin
@@ -29,9 +29,12 @@ lint-strict:
 	$(BIN)/flake8 .
 	$(BIN)/mypy . --strict
 
-# Gera o .whl do mazegen na raiz do projeto
-package:
-	$(BIN)/python -m build --wheel --outdir .
-	rm -rf build *.egg-info
+test:
+	$(BIN)/python -m pytest -q
 
-.PHONY: install run debug clean lint lint-strict package
+# Gera o .tar.gz do mazegen na raiz do projeto
+package:
+	$(BIN)/python -m build --sdist --outdir .
+	rm -rf *.egg-info
+
+.PHONY: install run debug clean lint lint-strict test package

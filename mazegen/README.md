@@ -5,7 +5,7 @@ Gerador de labirintos em Python puro (3.10+), sem dependências.
 ## Instalar
 
 ```sh
-pip install mazegen-1.0.0-py3-none-any.whl
+pip install mazegen-1.0.0.tar.gz
 ```
 
 ## Usar

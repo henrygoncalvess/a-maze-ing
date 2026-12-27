@@ -14,6 +14,8 @@ Há dois modos:
 - `PERFECT=False`: tabuleiro no estilo Pac-Man, com vários caminhos e nenhum
   beco sem saída.
 
+Para entender o código por dentro, leia o [GUIA.md](GUIA.md).
+
 ## Instructions
 
 Requisito: Python 3.10 ou superior. O programa não tem dependências.
@@ -30,7 +32,8 @@ Menu: `1` gera outro labirinto, `2` mostra ou esconde o caminho mais curto,
 | `make install` | cria o `.venv` e instala as ferramentas (rode antes dos próximos) |
 | `make lint` | roda flake8 e mypy |
 | `make lint-strict` | roda flake8 e mypy em modo estrito |
-| `make package` | gera o `.whl` do `mazegen` na raiz |
+| `make test` | roda os testes |
+| `make package` | gera o `.tar.gz` do `mazegen` na raiz |
 | `make debug` | roda o programa no depurador `pdb` |
 | `make clean` | apaga caches |
 
@@ -84,10 +87,10 @@ O caminho mais curto é achado com **BFS** (busca em largura).
 
 A pasta `mazegen/` contém a classe `MazeGenerator`. Ela só gera e resolve: não lê
 config, não grava arquivo e não imprime. Por isso pode ser usada em outro
-projeto. O pacote pronto está na raiz (`mazegen-1.0.0-py3-none-any.whl`).
+projeto. O pacote pronto está na raiz (`mazegen-1.0.0.tar.gz`).
 
 ```sh
-pip install mazegen-1.0.0-py3-none-any.whl
+pip install mazegen-1.0.0.tar.gz
 ```
 
 ```python
