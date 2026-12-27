@@ -1,4 +1,4 @@
-"""Check the rules of the subject on many mazes. Run with: make test"""
+"""Check the rules of the subject on many mazes. Run with: make test."""
 
 from pathlib import Path
 

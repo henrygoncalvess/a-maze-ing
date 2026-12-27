@@ -1,4 +1,4 @@
-"""Main program: python3 a_maze_ing.py config.txt
+"""Main program. Run it with: python3 a_maze_ing.py config.txt.
 
 Order: read the config -> generate the maze -> write the file -> open the menu.
 """
@@ -18,7 +18,19 @@ MENU = """=== A-Maze-ing ===
 
 
 def solve_and_save(maze: MazeGenerator, config: Config) -> str:
-    """Find the shortest path, write the file and return the path."""
+    """Find the shortest path and write the output file.
+
+    Args:
+        maze: the maze to solve.
+        config: gives the entry, the exit and the output file name.
+
+    Returns:
+        The shortest path as letters.
+
+    Raises:
+        OSError: if the file cannot be written.
+        ValueError: if the entry or the exit is inside the "42".
+    """
     path = maze.solve(config.entry, config.exit)
     write_output(config.output_file, maze.grid, config.entry, config.exit,
                  path)
@@ -26,7 +38,12 @@ def solve_and_save(maze: MazeGenerator, config: Config) -> str:
 
 
 def run_menu(maze: MazeGenerator, config: Config) -> None:
-    """Show the maze and respond to the choices until the user quits."""
+    """Show the maze and respond to the choices until the user quits.
+
+    Args:
+        maze: the maze to show. Choice 1 replaces its content.
+        config: gives the entry, the exit and the output file name.
+    """
     path = solve_and_save(maze, config)
     show_path = False
     color = 0

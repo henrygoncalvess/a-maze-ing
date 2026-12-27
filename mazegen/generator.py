@@ -128,6 +128,9 @@ class MazeGenerator:
     def _neighbors(self, cell: Cell) -> list[tuple[int, Cell]]:
         """List the neighbors that exist and are not part of the "42".
 
+        Args:
+            cell: position (x, y).
+
         Returns:
             Pairs (wall between the two cells, neighbor cell).
         """
@@ -141,7 +144,12 @@ class MazeGenerator:
         return result
 
     def _open_wall(self, cell: Cell, wall: int) -> None:
-        """Open a wall on both sides: in the cell and in its neighbor."""
+        """Open a wall on both sides: in the cell and in its neighbor.
+
+        Args:
+            cell: position (x, y).
+            wall: wall to open (WALL_N, WALL_E, WALL_S or WALL_W).
+        """
         x, y = cell
         dx, dy = DELTA[wall]
         self.grid[y][x] -= wall
@@ -194,8 +202,12 @@ class MazeGenerator:
     def _open_random_wall(self, cell: Cell) -> bool:
         """Open a random closed wall of the cell.
 
+        Args:
+            cell: position (x, y).
+
         Returns:
-            False if the cell had no wall that could be opened.
+            True if a wall was opened. False if the cell had no wall that
+            could be opened.
         """
         x, y = cell
         closed = [wall for wall, _ in self._neighbors(cell)
@@ -210,6 +222,9 @@ class MazeGenerator:
 
         A 3x3 block has 12 internal walls: 6 "East" and 6 "South".
         If their sum is 0, all of them are open.
+
+        Returns:
+            True if there is at least one open 3x3 area.
         """
         for y in range(self.height - 2):
             for x in range(self.width - 2):

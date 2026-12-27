@@ -28,7 +28,8 @@ perfeito, *stack* = pilha, *queue* = fila, *step* = passo.
 | 6 | `app/renderer.py` | desenha no terminal |
 | 7 | `Makefile` | atalhos: `make run`, `make lint`, `make package`... |
 | 8 | `pyproject.toml` | receita do pacote `mazegen`, usada por `make package` |
-| 9 | `tests/test_maze.py` | confere as regras do PDF em muitos labirintos |
+| 9 | `MANIFEST.in` | diz o que fica fora do pacote: o `README.md` principal e `tests/` |
+| 10 | `tests/test_maze.py` | confere as regras do PDF em muitos labirintos |
 
 Arquivos pequenos: `mazegen/__init__.py` define o que `from mazegen import ...`
 enxerga. `mazegen/py.typed` é vazio e avisa o mypy que o pacote tem tipos.

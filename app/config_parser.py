@@ -24,7 +24,13 @@ class Config:
 
 
 def read_config(filename: str) -> Config:
-    """Read the file, validate the values and return a Config.
+    """Read the file and validate the values.
+
+    Args:
+        filename: path of the configuration file.
+
+    Returns:
+        A Config with every value converted to the right type.
 
     Raises:
         OSError: if the file cannot be read.
@@ -56,6 +62,16 @@ def read_pairs(filename: str) -> dict[str, str]:
     """Split each KEY=VALUE line, without converting the values.
 
     Empty lines and lines that start with # are ignored.
+
+    Args:
+        filename: path of the configuration file.
+
+    Returns:
+        The values as text. Example: {"WIDTH": "20", "HEIGHT": "15"}.
+
+    Raises:
+        OSError: if the file cannot be read.
+        ValueError: if a line has no "=".
     """
     values: dict[str, str] = {}
     with open(filename, encoding="utf-8") as file:
@@ -72,7 +88,18 @@ def read_pairs(filename: str) -> dict[str, str]:
 
 
 def parse_int(key: str, text: str) -> int:
-    """Convert text to an integer."""
+    """Convert text to an integer.
+
+    Args:
+        key: name of the key, used in the error message.
+        text: value written in the file.
+
+    Returns:
+        The integer.
+
+    Raises:
+        ValueError: if the text is not an integer.
+    """
     try:
         return int(text)
     except ValueError:
@@ -80,7 +107,18 @@ def parse_int(key: str, text: str) -> int:
 
 
 def parse_size(key: str, text: str) -> int:
-    """Convert WIDTH or HEIGHT and check the limit."""
+    """Convert WIDTH or HEIGHT and check the limit.
+
+    Args:
+        key: name of the key, used in the error message.
+        text: value written in the file.
+
+    Returns:
+        The size, from 1 to MAX_SIZE.
+
+    Raises:
+        ValueError: if it is not an integer or is outside the limit.
+    """
     size = parse_int(key, text)
     if not 1 <= size <= MAX_SIZE:
         raise ValueError(f"{key} must be between 1 and {MAX_SIZE}, got {size}")
@@ -89,7 +127,20 @@ def parse_size(key: str, text: str) -> int:
 
 def parse_cell(key: str, text: str,
                width: int, height: int) -> tuple[int, int]:
-    """Convert "x,y" to (x, y) and check that it is inside the maze."""
+    """Convert "x,y" to (x, y) and check that it is inside the maze.
+
+    Args:
+        key: name of the key, used in the error message.
+        text: value written in the file.
+        width: number of columns of the maze.
+        height: number of rows of the maze.
+
+    Returns:
+        The position (x, y).
+
+    Raises:
+        ValueError: if the format is wrong or the cell is outside the maze.
+    """
     parts = text.split(",")
     if len(parts) != 2:
         raise ValueError(f"{key} must be written as x,y, got '{text}'")
@@ -101,7 +152,18 @@ def parse_cell(key: str, text: str,
 
 
 def parse_bool(key: str, text: str) -> bool:
-    """Convert "True" or "False" (upper or lower case does not matter)."""
+    """Convert "True" or "False" (upper or lower case does not matter).
+
+    Args:
+        key: name of the key, used in the error message.
+        text: value written in the file.
+
+    Returns:
+        The value as a bool.
+
+    Raises:
+        ValueError: if the text is not "True" or "False".
+    """
     if text.lower() not in ("true", "false"):
         raise ValueError(f"{key} must be True or False, got '{text}'")
     return text.lower() == "true"
