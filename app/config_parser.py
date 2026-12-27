@@ -4,23 +4,34 @@ Every invalid value becomes a ValueError with a clear message.
 The main program catches this error and shows the message.
 """
 
-from dataclasses import dataclass
-
 MANDATORY_KEYS = ("WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE", "PERFECT")
 MAX_SIZE = 500
 
 
-@dataclass
 class Config:
     """Config values already converted to the right type."""
 
-    width: int
-    height: int
-    entry: tuple[int, int]
-    exit: tuple[int, int]
-    output_file: str
-    perfect: bool
-    seed: int | None
+    def __init__(self, width: int, height: int, entry: tuple[int, int],
+                 exit_cell: tuple[int, int], output_file: str,
+                 perfect: bool, seed: int | None) -> None:
+        """Store the values.
+
+        Args:
+            width: number of columns.
+            height: number of rows.
+            entry: entry cell (x, y).
+            exit_cell: exit cell (x, y).
+            output_file: name of the file where the maze is written.
+            perfect: True = a single path. False = with loops.
+            seed: number that sets the random choices, or None.
+        """
+        self.width: int = width
+        self.height: int = height
+        self.entry: tuple[int, int] = entry
+        self.exit: tuple[int, int] = exit_cell
+        self.output_file: str = output_file
+        self.perfect: bool = perfect
+        self.seed: int | None = seed
 
 
 def read_config(filename: str) -> Config:
