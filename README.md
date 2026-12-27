@@ -14,8 +14,6 @@ Há dois modos:
 - `PERFECT=False`: tabuleiro no estilo Pac-Man, com vários caminhos e nenhum
   beco sem saída.
 
-Para entender o código por dentro, leia o [GUIA.md](GUIA.md).
-
 ## Instructions
 
 Requisito: Python 3.10 ou superior. O programa não tem dependências.
@@ -32,8 +30,7 @@ Menu: `1` gera outro labirinto, `2` mostra ou esconde o caminho mais curto,
 | `make install` | cria o `.venv` e instala as ferramentas (rode antes dos próximos) |
 | `make lint` | roda flake8 e mypy |
 | `make lint-strict` | roda flake8 e mypy em modo estrito |
-| `make test` | roda os testes |
-| `make package` | gera o `.whl` e o `.tar.gz` do `mazegen` na raiz |
+| `make package` | gera o `.whl` do `mazegen` na raiz |
 | `make debug` | roda o programa no depurador `pdb` |
 | `make clean` | apaga caches |
 
