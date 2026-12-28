@@ -6,15 +6,15 @@ Example: North and West closed -> 1 + 8 = 9.
 """
 
 import random
-from collections import deque
 
 Cell = tuple[int, int]
 
 WALL_N, WALL_E, WALL_S, WALL_W = 1, 2, 4, 8
 ALL_CLOSED = 15
 
-DELTA = {WALL_N: (0, -1), WALL_E: (1, 0), WALL_S: (0, 1), WALL_W: (-1, 0)}
-OPPOSITE = {WALL_N: WALL_S, WALL_S: WALL_N, WALL_E: WALL_W, WALL_W: WALL_E}
+STEPS = {WALL_N: (0, -1), WALL_E: (1, 0), WALL_S: (0, 1), WALL_W: (-1, 0)}
+OPPOSITE_WALL = {WALL_N: WALL_S, WALL_S: WALL_N,
+                 WALL_E: WALL_W, WALL_W: WALL_E}
 LETTER = {WALL_N: "N", WALL_E: "E", WALL_S: "S", WALL_W: "W"}
 
 DEAD_ENDS = (7, 11, 13, 14)
@@ -93,10 +93,10 @@ class MazeGenerator:
             if cell not in self.corridors:
                 raise ValueError(f"cell {cell} is outside the maze or "
                                  "inside the '42' pattern")
-        queue: deque[tuple[Cell, str]] = deque([(start, "")])
+        queue: list[tuple[Cell, str]] = [(start, "")]
         visited: set[Cell] = {start}
         while queue:
-            cell, path = queue.popleft()
+            cell, path = queue.pop(0)
             if cell == goal:
                 return path
             x, y = cell
@@ -136,11 +136,11 @@ class MazeGenerator:
         """
         x, y = cell
         result: list[tuple[int, Cell]] = []
-        for wall, (dx, dy) in DELTA.items():
-            nx, ny = x + dx, y + dy
-            inside = 0 <= nx < self.width and 0 <= ny < self.height
-            if inside and (nx, ny) not in self.pattern:
-                result.append((wall, (nx, ny)))
+        for wall, (step_x, step_y) in STEPS.items():
+            next_x, next_y = x + step_x, y + step_y
+            inside = 0 <= next_x < self.width and 0 <= next_y < self.height
+            if inside and (next_x, next_y) not in self.pattern:
+                result.append((wall, (next_x, next_y)))
         return result
 
     def _open_wall(self, cell: Cell, wall: int) -> None:
@@ -151,9 +151,9 @@ class MazeGenerator:
             wall: wall to open (WALL_N, WALL_E, WALL_S or WALL_W).
         """
         x, y = cell
-        dx, dy = DELTA[wall]
+        step_x, step_y = STEPS[wall]
         self.grid[y][x] -= wall
-        self.grid[y + dy][x + dx] -= OPPOSITE[wall]
+        self.grid[y + step_y][x + step_x] -= OPPOSITE_WALL[wall]
 
     def _build(self) -> None:
         """Build a complete maze, starting with everything closed."""

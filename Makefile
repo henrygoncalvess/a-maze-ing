@@ -1,4 +1,4 @@
-# The tools (flake8, mypy, pytest, build) are in the .venv virtual environment.
+# The tools (flake8, mypy, build) are in the .venv virtual environment.
 # The program itself only uses the Python standard library.
 VENV = .venv
 BIN = $(VENV)/bin
@@ -18,20 +18,11 @@ debug:
 	python3 -m pdb a_maze_ing.py config.txt
 
 clean:
-	rm -rf __pycache__ */__pycache__ .mypy_cache .pytest_cache
+	rm -rf __pycache__ */__pycache__ .mypy_cache
 	rm -rf build dist *.egg-info
 
 lint:
 	$(BIN)/flake8 .
 	$(BIN)/mypy . $(MYPY_FLAGS)
 
-lint-strict:
-	$(BIN)/flake8 .
-	$(BIN)/mypy . --strict
-
-# Build the mazegen .tar.gz in the project root
-package:
-	$(BIN)/python -m build --sdist --outdir .
-	rm -rf *.egg-info
-
-.PHONY: install run debug clean lint lint-strict package
+.PHONY: install run debug clean lint

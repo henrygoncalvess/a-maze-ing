@@ -43,9 +43,9 @@ def draw(maze: MazeGenerator, entry: tuple[int, int],
 
     column, line = 2 * entry[0] + 1, 2 * entry[1] + 1
     for letter in path:
-        dx, dy = STEPS[letter]
+        step_x, step_y = STEPS[letter]
         for _ in range(2):
-            column, line = column + dx, line + dy
+            column, line = column + step_x, line + step_y
             canvas[line][column] = PATH
 
     canvas[2 * entry[1] + 1][2 * entry[0] + 1] = ENTRY

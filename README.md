@@ -13,9 +13,6 @@ There are two modes:
 - `PERFECT=True`: there is a single path between any two cells.
 - `PERFECT=False`: a Pac-Man style board, with several paths and no dead ends.
 
-To understand how the code works inside, read [GUIA.md](GUIA.md) (the guide is
-in Portuguese).
-
 ## Instructions
 
 Requirement: Python 3.10 or higher. The program has no dependencies.
@@ -31,8 +28,6 @@ Menu: `1` generates another maze, `2` shows or hides the shortest path,
 |---|---|
 | `make install` | creates the `.venv` and installs the tools (run it before the next ones) |
 | `make lint` | runs flake8 and mypy |
-| `make lint-strict` | runs flake8 and mypy in strict mode |
-| `make package` | builds the `mazegen` `.tar.gz` in the project root |
 | `make debug` | runs the program in the `pdb` debugger |
 | `make clean` | deletes caches |
 
@@ -108,7 +103,7 @@ To rebuild the package from the source code:
 
 ```sh
 make install
-make package
+.venv/bin/python -m build --sdist --outdir .
 ```
 
 License: [MIT](LICENSE.md). It allows you to use, modify and distribute the
@@ -120,11 +115,50 @@ code, as long as the copyright notice is kept.
 
 ## Team and project management
 
-- **Roles:** TODO (who did which part)
-- **Planning and how it changed:** TODO
-- **What worked well:** TODO
-- **What could be improved:** TODO
-- **Tools:** Git, flake8, mypy, pytest, build, Claude Code. TODO others
+### Roles
+
+Each part has one person responsible for it. Both members study the whole code.
+
+| Part | Responsible |
+|---|---|
+| Configuration file (`app/config_parser.py`) | hegoncal |
+| Shortest path (`solve` in `mazegen/generator.py`) | hegoncal |
+| `mazegen` package and license | hegoncal |
+| Maze creation (the rest of `mazegen/generator.py`) | hegoncal |
+| Output file, terminal display and menu | andmarqu |
+| `Makefile` and `README.md` | andmarqu |
+
+### Planning and how it changed
+
+We had two days. The plan was to have a working version on the first day, and to
+use the second day to study the code and prepare for the evaluation.
+
+The working version was ready on the first day, but the review took longer than
+expected. When we compared the project with the subject, we found details to fix:
+texts that were not in English, incomplete docstrings and extra files inside the
+package. So the second day was split between corrections and study.
+
+### What worked well
+
+- Keeping the maze generation (`mazegen/`) separate from the rest (`app/`). It
+  made the code easier to study and the package easier to build.
+- Choosing algorithms that we can explain step by step.
+- Checking the output file with the analysis script provided with the subject,
+  in both modes.
+
+### What could be improved
+
+- **The generation algorithm.** Because of the time, we chose the one that is
+  easiest to understand. It keeps the whole maze and a stack in memory. Eller's
+  algorithm, for example, builds the maze row by row and needs to remember only
+  one row, so it is better for very large mazes.
+- **The shortest path.** Each item in the queue stores its whole path as text.
+  Storing only the previous cell would use less memory.
+- **More options.** The program could offer more than one algorithm.
+
+### Tools
+
+Git, GitHub, flake8, mypy, build and Claude Code.
 
 ## Resources
 
@@ -134,6 +168,19 @@ code, as long as the copyright notice is kept.
 - [Python Packaging User Guide](https://packaging.python.org/en/latest/tutorials/packaging-projects/)
 - [ANSI color codes](https://en.wikipedia.org/wiki/ANSI_escape_code#Colors)
 
-**AI usage:** Claude (Claude Code) wrote the first version of the code, the
-tests and the documentation, based on the subject, and also a study guide.
-TODO: what the team reviewed, tested and changed.
+### AI usage
+
+We used Claude (Claude Code) for these tasks:
+
+- **Code and documentation:** it wrote the first version of all the parts, based
+  on the subject, and made the later changes that we asked for.
+- **Study:** it explained the code and answered our questions.
+
+What we did: we compared the result with the subject, ran the program and asked
+for changes. The main ones were:
+
+- all the names, messages and docstrings in English;
+- complete docstrings (arguments, return values and errors);
+- `\n` at the end of every line of the output file on any system;
+- only the reusable module inside the package;
+- a plain `Config` class instead of a dataclass, because it is easier to explain.

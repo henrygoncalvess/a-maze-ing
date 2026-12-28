@@ -1,4 +1,7 @@
-"""Check the rules of the subject on many mazes. Run: python -m pytest."""
+"""Check the rules of the subject on many mazes.
+
+Install: .venv/bin/pip install pytest. Run: .venv/bin/python -m pytest.
+"""
 
 from pathlib import Path
 

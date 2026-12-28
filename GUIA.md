@@ -26,10 +26,10 @@ perfeito, *stack* = pilha, *queue* = fila, *step* = passo.
 | 4 | `mazegen/generator.py` | gera e resolve o labirinto (**o mais importante**) |
 | 5 | `app/output_writer.py` | grava o `maze.txt` |
 | 6 | `app/renderer.py` | desenha no terminal |
-| 7 | `Makefile` | atalhos: `make run`, `make lint`, `make package`... |
-| 8 | `pyproject.toml` | receita do pacote `mazegen`, usada por `make package` |
-| 9 | `MANIFEST.in` | diz o que fica fora do pacote: o `README.md` principal e `tests/` |
-| 10 | `tests/test_maze.py` | confere as regras do PDF em muitos labirintos |
+| 7 | `Makefile` | atalhos: `make run`, `make lint`... |
+| 8 | `pyproject.toml` | receita do pacote `mazegen`, usada por `python -m build` |
+| 9 | `MANIFEST.in` | diz o que fica fora do pacote: o `README.md` principal |
+| 10 | `tests/maze_test.py` | confere as regras do PDF em muitos labirintos (só neste repositório) |
 
 Arquivos pequenos: `mazegen/__init__.py` define o que `from mazegen import ...`
 enxerga. `mazegen/py.typed` é vazio e avisa o mypy que o pacote tem tipos.
@@ -234,21 +234,37 @@ Troque também o texto `(1-4)` do `input` e a mensagem do `else`.
 **D. Trocar o BFS por DFS e ver o que muda.**
 <details><summary>Resposta</summary>
 
-Em `solve`, troque `queue.popleft()` por `queue.pop()`. Com `PERFECT=False`, o
+Em `solve`, troque `queue.pop(0)` por `queue.pop()`. Com `PERFECT=False`, o
 caminho continua válido, mas deixa de ser o mais curto. Com `PERFECT=True` nada
 muda, porque só existe um caminho.
 </details>
 
 ## 8. Antes da avaliação
 
-- [ ] Trocar todos os `TODO` do `README.md`, em inglês.
+- [ ] Ler o `README.md` e conferir se tudo o que ele diz sobre vocês é verdade.
 - [ ] Rodar `make install` e `make lint`.
 - [ ] Rodar o verificador oficial, `python3 maze_analyzer.py maze.txt`, com
       `PERFECT=True` e com `PERFECT=False`. Ele já passou em 102 labirintos. Com
       `--max-dead-ends 0`, ele confere também o bônus (zero becos).
-- [ ] Apagar o `mazegen-1.0.0.tar.gz` e refazer com `make package`. Se
-      vocês mudarem algo em `mazegen/`, este passo é obrigatório.
-- [ ] Antes de enviar para o repositório da 42, tirar o que o PDF não pede:
-      `GUIA.md` (e o link dele no `README.md`), `tests/`, `maze_analyzer.py` e o
-      `pytest` do `requirements.txt`.
+- [ ] Apagar o `mazegen-1.0.0.tar.gz` e refazer com
+      `.venv/bin/python -m build --sdist --outdir .`. Se vocês mudarem algo em
+      `mazegen/`, este passo é obrigatório.
+- [ ] Enviar para o repositório da 42 tudo, menos `GUIA.md`, `tests/` e
+      `maze_analyzer.py`. Nenhum outro arquivo cita esses três. Este comando
+      copia só o que deve ser entregue (use a pasta do repositório da 42 no
+      lugar de `../entrega`):
+
+      ```sh
+      mkdir -p ../entrega
+      git archive HEAD | tar x -C ../entrega \
+          --exclude=GUIA.md --exclude=tests --exclude=maze_analyzer.py
+      ```
+
 - [ ] Cada um explica o `generator.py` inteiro para o outro.
+
+Para rodar os testes neste repositório, depois do `make install`:
+
+```sh
+.venv/bin/pip install pytest
+.venv/bin/python -m pytest -q
+```
