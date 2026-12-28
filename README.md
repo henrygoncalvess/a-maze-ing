@@ -117,14 +117,16 @@ code, as long as the copyright notice is kept.
 
 ### Roles
 
-Each part has one person responsible for it. Both members study the whole code.
+We shared the two main parts, the maze creation and the shortest path. Each of
+the other parts has one person responsible for it. Both members study the whole
+code.
 
 | Part | Responsible |
 |---|---|
-| Configuration file (`app/config_parser.py`) | hegoncal |
-| Shortest path (`solve` in `mazegen/generator.py`) | hegoncal |
+| Configuration file (`app/config_parser.py`) | andmarqu |
+| Shortest path (`solve` in `mazegen/generator.py`) | hegoncal and andmarqu |
 | `mazegen` package and license | hegoncal |
-| Maze creation (the rest of `mazegen/generator.py`) | hegoncal |
+| Maze creation (the rest of `mazegen/generator.py`) | hegoncal and andmarqu |
 | Output file, terminal display and menu | andmarqu |
 | `Makefile` and `README.md` | andmarqu |
 
